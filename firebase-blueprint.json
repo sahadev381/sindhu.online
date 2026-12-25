@@ -1,0 +1,187 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and SINDU Wallet balance.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "region": { "type": "string", "maxLength": 80 },
+        "walletBalance": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "phone", "region", "walletBalance", "createdAt", "updatedAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Cross-module order, ride, stay, rental, green, agri, explore, service, or top-up transaction.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 80 },
+        "module": {
+          "type": "string",
+          "enum": ["market", "ride", "rent", "stay", "green", "agri", "explore", "services", "topup"]
+        },
+        "title": { "type": "string", "maxLength": 140 },
+        "detail": { "type": "string", "maxLength": 220 },
+        "amountNpr": { "type": "number" },
+        "paymentLabel": { "type": "string", "maxLength": 60 },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Dispatched", "In Transit", "Completed", "Confirmed", "Scheduled", "Assigned", "Credited", "Ordered", "Saved", "Cancelled"]
+        },
+        "refCode": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "customerName", "module", "title", "detail", "amountNpr", "paymentLabel", "status", "refCode", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User notification entry for order, ride, booking, and wallet events.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 240 },
+        "module": { "type": "string", "maxLength": 32 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "message", "module", "read", "createdAt"]
+    },
+    "MarketplaceListing": {
+      "title": "MarketplaceListing",
+      "description": "Admin-managed Market product, Rent property, Stay resort, or Doorstep service listing with optional stock fields.",
+      "type": "object",
+      "properties": {
+        "module": { "type": "string", "enum": ["market", "rent", "stay", "services"] },
+        "title": { "type": "string", "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 120 },
+        "priceLabel": { "type": "string", "maxLength": 60 },
+        "priceNpr": { "type": "number" },
+        "category": { "type": "string", "maxLength": 40 },
+        "specs": { "type": "string", "maxLength": 200 },
+        "stockQty": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["active", "paused"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["module", "title", "subtitle", "location", "priceLabel", "priceNpr", "category", "specs", "createdBy", "status", "createdAt", "updatedAt"]
+    },
+    "PartnerApplication": {
+      "title": "PartnerApplication",
+      "description": "Onboarding application for vendors, drivers, stay hosts, rent owners, technicians, and agri suppliers.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessName": { "type": "string", "maxLength": 120 },
+        "ownerName": { "type": "string", "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "role": { "type": "string", "enum": ["vendor", "driver", "host", "rent_owner", "technician", "agri_supplier"] },
+        "region": { "type": "string", "maxLength": 80 },
+        "vehicleOrLicense": { "type": "string", "maxLength": 120 },
+        "note": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "paused"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessName", "ownerName", "phone", "role", "region", "vehicleOrLicense", "note", "status", "createdAt", "updatedAt"]
+    },
+    "InvoiceRecord": {
+      "title": "InvoiceRecord",
+      "description": "Printable 13% VAT invoice linked to an order or booking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "invoiceNumber": { "type": "string", "maxLength": 40 },
+        "orderRef": { "type": "string", "maxLength": 32 },
+        "module": { "type": "string", "maxLength": 32 },
+        "customerName": { "type": "string", "maxLength": 80 },
+        "itemTitle": { "type": "string", "maxLength": 140 },
+        "detail": { "type": "string", "maxLength": 220 },
+        "paymentLabel": { "type": "string", "maxLength": 60 },
+        "subtotalNpr": { "type": "number" },
+        "vatNpr": { "type": "number" },
+        "totalNpr": { "type": "number" },
+        "status": { "type": "string", "enum": ["issued", "paid", "void"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "invoiceNumber", "orderRef", "module", "customerName", "itemTitle", "detail", "paymentLabel", "subtotalNpr", "vatNpr", "totalNpr", "status", "createdAt", "updatedAt"]
+    },
+    "ReviewEntry": {
+      "title": "ReviewEntry",
+      "description": "Customer rating and review for a product, property, stay, destination, or service.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "targetTitle": { "type": "string", "maxLength": 120 },
+        "module": { "type": "string", "enum": ["market", "rent", "stay", "explore", "services"] },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "targetId", "targetTitle", "module", "authorName", "rating", "comment", "createdAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved favorite item inside a user's wishlist.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "module": { "type": "string", "enum": ["market", "rent", "stay", "explore"] },
+        "title": { "type": "string", "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 160 },
+        "priceLabel": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "targetId", "module", "title", "subtitle", "priceLabel", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and wallet balances."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Per-user notifications for orders, rides, and status updates."
+    },
+    "/users/{userId}/wishlist/{itemId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Per-user saved wishlist items."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Orders, rides, bookings, and activity records visible to owner and admins."
+    },
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/MarketplaceListing" },
+      "description": "Publicly readable catalog listings with stock levels managed by admins."
+    },
+    "/partner_applications/{appId}": {
+      "schema": { "$ref": "#/entities/PartnerApplication" },
+      "description": "Partner onboarding applications readable by owner and admins."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/InvoiceRecord" },
+      "description": "Printable VAT invoices readable by owner and admins."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ReviewEntry" },
+      "description": "Publicly readable customer reviews and star ratings."
+    }
+  }
+}

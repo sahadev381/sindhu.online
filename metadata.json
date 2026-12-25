@@ -1,0 +1,6 @@
+{
+  "name": "Firiri — Nepal's Homegrown Super App",
+  "description": "Move. Eat. Shop. Live. Firiri. Nepal's all-in-one super app for rides, food and grocery delivery, city parcels, JaggaGhar real estate, and digital payments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
